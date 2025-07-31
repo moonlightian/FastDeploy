@@ -44,6 +44,10 @@ from fastdeploy.platforms import current_platform
 from fastdeploy.worker.forward_meta import ForwardMeta
 from fastdeploy.worker.utils import check_safetensors_model
 from fastdeploy.worker.vl_model_runner_base import VLModelRunnerBase
+from fastdeploy.worker.vl_model_runner_base import (save_output,
+                                                set_stop_value_multi_ends,
+                                                set_value_by_flags_and_idx,
+                                                update_inputs)
 from fastdeploy.config import (DeviceConfig, FDConfig, KVCacheConfig,
                                 LoadConfig, ModelConfig, MoEConfig,
                                 MoEPhase, ParallelConfig, SpeculativeConfig)
@@ -51,11 +55,6 @@ from fastdeploy.config import (DeviceConfig, FDConfig, KVCacheConfig,
 if current_platform.is_cuda() and current_platform.available():
     from fastdeploy.model_executor.layers.utils import (
         remove_padding, speculate_remove_padding)
-
-from fastdeploy.model_executor.ops.gpu import (save_output,
-                                               set_stop_value_multi_ends,
-                                               set_value_by_flags_and_idx,
-                                               update_inputs)
 
 
 class GPUVLModelRunner(VLModelRunnerBase):

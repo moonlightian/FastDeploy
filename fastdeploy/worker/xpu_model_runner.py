@@ -46,7 +46,8 @@ def xpu_pre_process(
         use_speculate_method: bool,
         draft_tokens: Optional[paddle.Tensor] = None,
         seq_lens_encoder: Optional[paddle.Tensor] = None,
-        seq_lens_decoder: Optional[paddle.Tensor] = None) -> XPUForwardMeta:
+        seq_lens_decoder: Optional[paddle.Tensor] = None,
+        attn_backend = None) -> XPUForwardMeta:
     """
 
     """
@@ -70,7 +71,7 @@ def xpu_pre_process(
     share_inputs["cu_seqlens_q"] = cu_seqlens_q
     share_inputs["cu_seqlens_k"] = cu_seqlens_k
 
-    xpu_forward_meta = XPUForwardMeta.init_forward_meta(share_inputs, None)
+    xpu_forward_meta = XPUForwardMeta.init_forward_meta(share_inputs, attn_backend)
 
     # Get xpu extra param
     (

@@ -41,6 +41,10 @@ if current_platform.is_cuda():
     from fastdeploy.model_executor.ops.gpu import (extract_text_token_output,
                                                    text_image_gather_scatter,
                                                    text_image_index_out)
+elif current_platform.is_xpu():
+    from fastdeploy.model_executor.ops.xpu import (extract_text_token_output,
+                                                   text_image_gather_scatter,
+                                                   text_image_index_out)
 
 from fastdeploy.worker.forward_meta import ForwardMeta
 
@@ -445,7 +449,7 @@ class Ernie4_5_VLModel(nn.Layer):
             forward_meta.seq_lens_this_time,
             forward_meta.cu_seqlens_q,
             score_text,
-        )[0].cast(self._dtype)
+        ).cast(self._dtype)
         # -----------------------
 
         out = self.norm(hidden_states)
