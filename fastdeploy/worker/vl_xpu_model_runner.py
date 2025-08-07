@@ -102,7 +102,7 @@ class XPUVLModelRunner(GPUVLModelRunner):
         self.attn_backend.init_attention_metadata(self.forward_meta)
 
         # TODU(lilujia): to be fixed for multi queries
-        self.attn_backend.attention_metadata.rotary_embs = self.attn_backend.attention_metadata.rotary_embs[0]
+        # self.attn_backend.attention_metadata.rotary_embs = self.attn_backend.attention_metadata.rotary_embs[0]
 
         self.sampling_metadata = SamplingMetadata(
             temperature=self.share_inputs["temperature"],
