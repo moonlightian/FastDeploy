@@ -427,7 +427,7 @@ class Ernie4_5_VLModel(nn.Layer):
         self.embed_tokens.load_state_dict(state_dict)
         self.norm.load_state_dict(state_dict)
         for i in range(self.num_layers):
-            logger.info(f"Start load layer {i}")
+            print(f"Start load layer {i}")
             self.layers[i].load_state_dict(state_dict)
 
     def forward(
@@ -733,7 +733,7 @@ class Ernie4_5_VLPretrainedModel(PretrainedModel):
         """
         get_tensor_parallel_mappings
         """
-        logger.info("erine inference model _get_tensor_parallel_mappings")
+        print("erine inference model _get_tensor_parallel_mappings")
         from fastdeploy.model_executor.models.tp_utils import (
             build_expanded_keys,
             has_prefix,
